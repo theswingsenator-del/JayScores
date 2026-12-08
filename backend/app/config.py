@@ -2,13 +2,12 @@
 import os
 import sys
 
-# API-Football (api-sports.io) — must be set via environment variable
-_api_football_key = os.getenv("API_FOOTBALL_KEY")
-if not _api_football_key:
-    print("ERROR: API_FOOTBALL_KEY environment variable is not set.")
-    print("Set it and restart the app.", file=sys.stderr)
-    sys.exit(1)
-API_FOOTBALL_KEY = _api_football_key
+# API-Football (api-sports.io) — set via environment variable. Importing this
+# module must never kill the process (tests and tooling import it), so a
+# missing key is logged and the API clients fail loudly when they are used.
+API_FOOTBALL_KEY = os.getenv("API_FOOTBALL_KEY", "")
+if not API_FOOTBALL_KEY:
+    print("WARNING: API_FOOTBALL_KEY is not set; live data calls will fail.", file=sys.stderr)
 
 API_FOOTBALL_HOST = os.getenv("API_FOOTBALL_HOST", "v3.football.api-sports.io")
 
@@ -32,13 +31,18 @@ QUOTA_SAFETY_MARGIN = int(os.getenv("QUOTA_SAFETY_MARGIN", "5"))
 # Live polling interval (seconds) for featured matches
 LIVE_POLL_SECONDS = int(os.getenv("LIVE_POLL_SECONDS", "180"))
 
-# Admin token for protected endpoints — must be set via environment variable
-_admin_token = os.getenv("ADMIN_TOKEN")
-if not _admin_token:
-    print("ERROR: ADMIN_TOKEN environment variable is not set.", file=sys.stderr)
-    print("Set it and restart the app.", file=sys.stderr)
-    sys.exit(1)
-ADMIN_TOKEN = _admin_token
+# Admin token for protected endpoints. If unset, every admin endpoint refuses
+# all requests (see admin_token_ok) instead of the whole app refusing to import.
+ADMIN_TOKEN = os.getenv("ADMIN_TOKEN", "")
+if not ADMIN_TOKEN:
+    print("WARNING: ADMIN_TOKEN is not set; admin endpoints are disabled.", file=sys.stderr)
+
+
+def admin_token_ok(candidate: str) -> bool:
+    """Constant-time check; an unset server token never matches anything."""
+    import hmac
+    return bool(ADMIN_TOKEN) and hmac.compare_digest(candidate.encode(), ADMIN_TOKEN.encode())
+
 
 # Model
 DECAY_HALF_LIFE_DAYS = float(os.getenv("DECAY_HALF_LIFE_DAYS", "180"))

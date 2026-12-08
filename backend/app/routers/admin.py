@@ -10,7 +10,7 @@ router = APIRouter(prefix="/admin", tags=["admin"])
 
 
 def require_admin(x_admin_token: str = Header(...)):
-    if x_admin_token != config.ADMIN_TOKEN:
+    if not config.admin_token_ok(x_admin_token):
         raise HTTPException(403, "Bad admin token")
 
 

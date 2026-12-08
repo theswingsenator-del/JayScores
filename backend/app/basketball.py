@@ -263,7 +263,7 @@ def bball_games(league: int | None = Query(None), db: Session = Depends(get_db))
 
 
 def _require_admin(x_admin_token: str = Header(...)):
-    if x_admin_token != config.ADMIN_TOKEN:
+    if not config.admin_token_ok(x_admin_token):
         raise HTTPException(401, "Bad admin token")
 
 
