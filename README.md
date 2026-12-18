@@ -1,5 +1,7 @@
 # JayScores
 
+![Lint & Build](https://github.com/theswingsenator-del/JayScores/actions/workflows/ci.yml/badge.svg)
+
 Statistical match prediction using Dixon-Coles Poisson model. Predicts soccer match outcomes (Win/Draw/Loss %, scorelines, Over/Under 2.5, Both Teams to Score) with daily model refitting.
 
 **Disclaimer:** For educational and research purposes. Not betting advice. Use predictions at your own risk.
