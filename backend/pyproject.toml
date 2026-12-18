@@ -1,0 +1,7 @@
+[tool.ruff]
+line-length = 110
+
+[tool.ruff.lint]
+# Pyflakes only for now: unused imports, undefined names, dead code.
+# Style rules (formatting, import order, etc) can be layered on later.
+select = ["F"]
