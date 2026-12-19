@@ -18,6 +18,16 @@ Statistical match prediction using Dixon-Coles Poisson model. Predicts soccer ma
 - 3D visualization of prediction probabilities
 - Real-time model accuracy tracking
 
+## Trace a prediction through the code
+
+| Follow the decision | Inspect the implementation |
+| --- | --- |
+| How is a match's win/draw/loss probability derived? | [Dixon-Coles fit and goal-matrix derivation](backend/app/predictor/dixon_coles.py) |
+| How does the model relearn from new results? | [Daily refit job](backend/app/scheduler.py), [sanity tests](backend/test_engine.py) |
+| How does a live score move the pre-match odds? | [Shots-on-target adjustment, locked after minute 70](backend/app/predictor/live.py), [live refresh job](backend/app/scheduler.py) |
+| How is an admin-only endpoint protected? | [Constant-time token check](backend/app/config.py) |
+| How does basketball get its own rating system? | [Team-rating model](backend/app/basketball.py) |
+
 ## Setup
 
 ```bash
