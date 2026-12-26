@@ -43,3 +43,15 @@ app.include_router(basketball.router)
 @app.get("/")
 def root():
     return {"app": "JayScores", "status": "ok"}
+
+
+@app.get("/health")
+def health():
+    from app.database import SessionLocal
+    from sqlalchemy import text
+    try:
+        with SessionLocal() as db:
+            db.execute(text("SELECT 1"))
+        return {"status": "ok", "db": "connected"}
+    except Exception:
+        return {"status": "ok", "db": "unreachable"}
