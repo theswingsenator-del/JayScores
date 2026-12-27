@@ -55,3 +55,22 @@ def health():
         return {"status": "ok", "db": "connected"}
     except Exception:
         return {"status": "ok", "db": "unreachable"}
+
+
+@app.get("/api/status")
+def api_status():
+    from . import config
+    from .database import SessionLocal
+    from .models import Fixture
+    from sqlalchemy import func
+    with SessionLocal() as db:
+        total = db.query(func.count(Fixture.id)).scalar() or 0
+        latest = db.query(func.max(Fixture.date)).scalar()
+    return {
+        "leagues": [
+            {"id": lid, "name": config.LEAGUE_NAMES.get(lid, f"League {lid}")}
+            for lid in config.LEAGUE_IDS
+        ],
+        "total_fixtures": total,
+        "latest_fixture_date": str(latest) if latest else None,
+    }
