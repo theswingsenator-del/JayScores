@@ -1,25 +1,35 @@
-name: Lint & Build
-on: [push, pull_request]
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
 jobs:
   backend:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.10'
-      - run: cd backend && pip install -q -r requirements.txt ruff
-      - run: cd backend && python -m py_compile app/*.py
-      - name: Lint
-        run: cd backend && python -m ruff check .
-      - name: Engine tests
-        run: cd backend && python test_engine.py
+          python-version: "3.11"
+      - run: pip install -r requirements.txt pytest ruff
+      - run: python -m ruff check .
+      - run: pytest tests/test_config.py tests/test_schemas.py tests/test_dixon_coles.py --tb=short -q
+
   frontend:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: '20'
-      - run: cd frontend && npm ci
-      - run: cd frontend && npm run build
+          node-version: 22
+      - run: npm ci
+      - run: npm run build
