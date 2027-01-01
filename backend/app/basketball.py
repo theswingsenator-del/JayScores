@@ -19,7 +19,7 @@ import numpy as np
 import requests as http
 from fastapi import APIRouter, Depends, Header, HTTPException, Query
 from pydantic import BaseModel
-from sqlalchemy import Boolean, Column, DateTime, Float, ForeignKey, Integer, String, func
+from sqlalchemy import Column, DateTime, Integer, String, func
 from sqlalchemy.orm import Session
 
 from . import config

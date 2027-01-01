@@ -8,7 +8,7 @@ from sqlalchemy.orm import Session
 from .. import api_client, config
 from ..models import AccuracyLog, Fixture, ModelParams, Prediction
 from ..predictor import DixonColesPredictor, MatchResult, live_adjusted_prediction
-from .data_pull import FINISHED, LIVE
+from .data_pull import FINISHED
 
 log = logging.getLogger("jayscores.predict")
 

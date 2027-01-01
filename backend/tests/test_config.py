@@ -1,6 +1,4 @@
 """Tests for config defaults and type coercion."""
-import importlib
-import os
 
 
 def test_league_ids_default():
